@@ -1,0 +1,15 @@
+ℹ [9047/9057] Built OeisA023887.Proof (14s)
+info: OeisA023887/Proof.lean:151:0: 'A023887.yanev_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OeisA023887/Proof.lean:152:0: 'A023887.yanev' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OeisA023887/Proof.lean:153:0: 'A023887.yanev_rat' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OeisA023887/Proof.lean:154:0: 'A023887.a_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [9048/9057] Built Challenge (14s)
+warning: Challenge.lean:40:8: declaration uses `sorry`
+✔ [9050/9057] Built Statements (14s)
+✔ [9052/9057] Built OeisA023887 (4.2s)
+✔ [9054/9057] Built Solution (4.2s)
+ℹ [9056/9057] Built Verify (4.1s)
+info: Verify.lean:52:0: 'Verify.A023887_yanev' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Verify.lean:53:0: 'Verify.solution_yanev' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Verify.lean:54:0: 'OeisA023887.yanev' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (9057 jobs).

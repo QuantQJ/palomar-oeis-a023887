@@ -1,0 +1,7 @@
+info: OeisA023887/Proof.lean:151:0: 'A023887.yanev_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OeisA023887/Proof.lean:152:0: 'A023887.yanev' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OeisA023887/Proof.lean:153:0: 'A023887.yanev_rat' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OeisA023887/Proof.lean:154:0: 'A023887.a_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Verify.lean:52:0: 'Verify.A023887_yanev' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Verify.lean:53:0: 'Verify.solution_yanev' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Verify.lean:54:0: 'OeisA023887.yanev' depends on axioms: [propext, Classical.choice, Quot.sound]

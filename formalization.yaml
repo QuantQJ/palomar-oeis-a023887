@@ -1,0 +1,121 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Yanev's conjecture in OEIS A023887: sigma_m(n) = sigma(n^m rad(n)^(m-1)) / sigma(rad(n)^(m-1))"
+  description: >-
+    Let sigma_m(n) be the sum of the m-th powers of the divisors of n, sigma = sigma_1
+    the sum of the divisors, and rad(n) the product of the distinct primes dividing n.
+    The formalization proves, for all integers n >= 1 and m >= 1, that
+    sigma(rad(n)^(m-1)) divides sigma(n^m * rad(n)^(m-1)) and that the quotient is
+    sigma_m(n). This is the identity sigma_m(n) = sigma(n^m * rad(n)^(m-1)) /
+    sigma(rad(n)^(m-1)) stated as a conjecture by Velin Yanev (Aug 24 2017) in the
+    formula section of OEIS A023887, the sequence a(n) = sigma_n(n).
+  authors:
+    - "James Campbell Ross Stuart Kerr"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "James Campbell Ross Stuart Kerr"
+
+classification:
+  arxiv: ["math.NT"]
+  msc2020: ["11A25"]
+
+sources:
+  - title: "OEIS A023887: a(n) = sigma_n(n): sum of n-th powers of divisors of n (sequence, and the conjecture of Velin Yanev in its formula section)"
+    authors:
+      - "Olivier Gérard"
+    contributors:
+      - name: "Velin Yanev"
+        role: "problem-proposer"
+    id: "https://oeis.org/A023887"
+    type: "other"
+    location: "https://oeis.org/A023887, formula section, line signed Velin Yanev, Aug 24 2017"
+    relationship: "formalizes"
+    note: >-
+      Type: OEIS entry. The entry states the identity as a conjecture, without proof:
+      "Conjecture: sigma_m(n) = sigma(n^m * rad(n)^(m-1))/sigma(rad(n)^(m-1)) for n >
+      0 and m > 0, where sigma = A000203 and rad = A007947. - Velin Yanev, Aug 24
+      2017" (read on 2026-12-05). The Lean theorem is that statement; the proof is the
+      Lean proof in this repository.
+
+related_formalizations:
+  - id: "https://github.com/QuantQJ/oeis-proofs/tree/480dcbe0bea4445db630804f579a7ce58700ba2e/lean-verified"
+    relationship: "adapts"
+    note: >-
+      Source of the proof, by the same author. OeisA023887/Proof.lean is
+      lean-verified/Proofs/A023887.lean of that repository at the commit linked,
+      ported to Lean's module system with no change to statements or proofs
+      (PORTING.md). A short written argument by the author (both sides are
+      multiplicative in n; for a prime power the identity is a quotient of geometric
+      sums) is the item "A023887 (formula)" of comments.md in that repository. It is
+      not a comment of the OEIS entry.
+
+status:
+  scope: >-
+    One theorem, for all n >= 1 and m >= 1. The other conjecture in the entry ("5 is the
+    only prime in this sequence", Rayhan Ahmed, Jun 19 2026) is not addressed.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  main_results:
+    - declaration: "OeisA023887.yanev"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms:
+        - propext
+        - Classical.choice
+        - Quot.sound
+      comparator_config: "comparator.json"
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["OpenAI Codex (model version not recorded)", "Claude (via Claude Code)"]
+      framework: "n/a"
+      tool_setup: "AI coding agents working in a local Lean 4 / Mathlib checkout, directed by the author; the port to Lean's module system and the Challenge/Solution packaging were also done by an AI coding agent"
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "not tracked"
+        hardware: "local machine"
+      prompting_notes: "n/a"
+  spend_usd: "not tracked"
+  notes: >-
+    A mix of human direction and AI agents. The Lean proof was written by AI
+    coding agents and compiled locally. No written proof of this statement is
+    an approved comment of the OEIS entry.
+
+fidelity:
+  divergences: >-
+    The entry writes a quotient of integers. The Lean statement is over the natural
+    numbers: it says that sigma(rad(n)^(m-1)) divides sigma(n^m * rad(n)^(m-1)) and that
+    sigma_m(n) equals the quotient (natural-number division, exact here). The exponent m
+    - 1 is natural-number subtraction and is used only for m >= 1. sigma_m and rad are
+    defined in Challenge.lean by a sum over Nat.divisors and a product over
+    Nat.primeFactors; Verify.lean proves that they equal Mathlib's
+    ArithmeticFunction.sigma and UniqueFactorizationMonoid.radical.
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "none"
+  notes: >-
+    No written proof of this statement has been reviewed or approved by OEIS editors.
+    The Lean statement has not been reviewed by a third party. Mechanical checks by the
+    author's tools are recorded in verification/: full build, axioms of the theorem,
+    keyword search, check of the port, and comparison of the elaborated Challenge and
+    Solution statements. Comparator was not run locally.
+
+alignment:
+  namespace: "OeisA023887"
+  statements:
+    - source: "OEIS A023887, formula section, conjecture of Velin Yanev, Aug 24 2017"
+      lean: "OeisA023887.yanev"
+      module: "Solution"
+      status: "proved"
+      note: "Quotient form over the natural numbers with exact division; see fidelity.divergences."
+
+acknowledgements: "Mathlib; the OEIS and its editors; Velin Yanev for the conjecture and Olivier Gérard for the sequence."
